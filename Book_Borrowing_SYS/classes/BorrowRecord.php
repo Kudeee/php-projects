@@ -61,4 +61,15 @@
 
             return 'Transaction was successful';
         }
+
+        public function recordHistory(){
+            $this->db->query("SELECT borrowers.full_name, books.title, borrow_records.quantity, borrow_records.borrowed_at, borrow_records.due_date, borrow_records.status FROM borrow_records INNER JOIN borrowers ON borrow_records.borrower_id = borrowers.id INNER JOIN books ON borrow_records.book_id = books.id");
+            return $this->db->resultSet();
+        }
+
+        public function statusFilter($status){
+            $this->db->query("SELECT * FROM borrow_records WHERE status = :status");
+            $this->db->bind(':status', $status);
+            return $this->db->resultSet();
+        }
     }
