@@ -10,17 +10,11 @@
 
         public function addBook($data){
             try{
-                $this->db->query('INSERT INTO books(title, author, isbn, category, quantity, available) VALUES(:title, :author, :isbn, :category, :quantity, :available)');
+                $this->db->query('INSERT INTO books(title, author, isbn, category, quantity, available) VALUES(:title, :author, :isbn, :category, :quantity, :quantity)');
 
                 foreach($data as $key => $val){
                     $this->db->bind(":{$key}", $val);
                 }
-                // $this->db->bind(':title', $data['title']);
-                // $this->db->bind(':author', $data['author']);
-                // $this->db->bind(':isbn', $data['isbn']);
-                // $this->db->bind(':category', $data['category']);
-                // $this->db->bind(':quantity', $data['quantity']);
-                // $this->db->bind(':available', $data['available']);
 
                 return $this->db->execute();
             }catch (PDOException $e){
