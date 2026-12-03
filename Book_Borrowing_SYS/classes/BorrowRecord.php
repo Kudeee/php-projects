@@ -78,4 +78,26 @@
             $this->db->bind(':status', $status);
             return $this->db->resultSet();
         }
+
+        public function overdueDetection(){
+            $this->db->query('SELECT id, due_date, status FROM borrow_records');
+            $dues = $this->db->resultSet();
+
+            $tz = new DateTimeZone('UTC');
+            $current_day = new DateTimeImmutable('now', $tz);
+
+            $detected = false;
+
+            foreach($dues as $d){
+                if ($current_day > new DateTimeImmutable($d->due_date) && $d->status != 'returned'){
+                    $this->db->query('UPDATE borrow_records SET status = "overdue" WHERE id = :id');
+                    $this->db->bind(':id', $d->id);
+                    $this->db->execute();
+
+                    $detected = true;
+                }
+            }
+
+            return $detected; 
+        }
     }
