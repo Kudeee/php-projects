@@ -46,13 +46,19 @@
             $keys = implode(', ', array_keys($data));
             $values = ':' . implode(', :', array_keys($data));
 
-            $this->db->query("INSERT INTO borrow_records({$keys}) VALUES ({$values})");
+            //set due date
+            $tz = new DateTimeZone('UTC');
+            $createdAt = new DateTimeImmutable('now', $tz);
+            $duedate = $createdAt->modify('+7 days')->setTime(23, 59, 59);
+            $due_str = $duedate->format('Y-m-d H:i:s');
+
+            $this->db->query("INSERT INTO borrow_records({$keys}, due_date) VALUES ({$values}, :duedate)");
 
             foreach($data as $key => $val){
                 $this->db->bind(":{$key}", $val);
             }
-
-            $this->db->execute();
+            $this->db->bind(':duedate', $due_str);
+            $this->db->execute(); 
 
             $this->db->query("UPDATE books SET available = available - :quantity WHERE id = :book_id");
             $this->db->bind(':quantity', $data['quantity']);
