@@ -26,6 +26,12 @@
             return $this->db->resultSet();
         }
 
+        public function getBorrower($id){
+            $this->db->query('SELECT * FROM borrowers WHERE id = :id');
+            $this->db->bind('id', $id); 
+            return $this->db->single();
+        }
+
         public function updateBorrower($id, $data){
             $set = '';
 
