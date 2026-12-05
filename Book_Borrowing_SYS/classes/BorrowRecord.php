@@ -64,12 +64,10 @@
             $this->db->bind(':quantity', $data['quantity']);
             $this->db->bind(':book_id', $data['book_id']);
             $this->db->execute();
-
-            return 'Transaction was successful';
         }
 
         public function recordHistory(){
-            $this->db->query("SELECT borrowers.full_name, books.title, borrow_records.quantity, borrow_records.borrowed_at, borrow_records.due_date, borrow_records.status FROM borrow_records INNER JOIN borrowers ON borrow_records.borrower_id = borrowers.id INNER JOIN books ON borrow_records.book_id = books.id");
+            $this->db->query("SELECT borrowers.full_name, books.title, borrow_records.quantity, borrow_records.borrowed_at, borrow_records.due_date, borrow_records.status FROM borrow_records INNER JOIN borrowers ON borrow_records.borrower_id = borrowers.id INNER JOIN books ON borrow_records.book_id = books.id ORDER BY borrow_records.borrowed_at DESC");
             return $this->db->resultSet();
         }
 
