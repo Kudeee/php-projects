@@ -27,8 +27,6 @@
         public function getAllBooks(){
             $this->db->query('SELECT * FROM books ORDER BY created_at DESC');
             return $this->db->resultSet();
-
-            
         }
 
         public function getBook($id){
