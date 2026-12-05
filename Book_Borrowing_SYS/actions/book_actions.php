@@ -24,7 +24,19 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $_SESSION['success'] = 'Book added successfully!';
         header('Location: ../pages/books/add.php');
         exit();
-    }{
-        echo 'dumbass';
+    }elseif($_POST['submit'] == 'Update'){
+        $data = array(
+            'title'=>$_POST['title'], 
+            'author'=>$_POST['author'],
+            'isbn'=>$_POST['isbn'],
+            'category'=>$_POST['category'],
+            'quantity'=>$_POST['quantity'],
+            'available'=>$_POST['available']
+        );
+
+        $book->updateBook($_POST['id'], $data);
+        $_SESSION['success'] = 'Book updated successfully!';
+        header('Location: ../pages/books/index.php');
+        exit();
     }
 }
