@@ -38,5 +38,10 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $_SESSION['success'] = 'Book updated successfully!';
         header('Location: ../pages/books/index.php');
         exit();
+    }elseif($_POST['submit'] == 'Delete'){
+        $book->deleteBook($_POST['id']);
+        $_SESSION['success'] = 'Book deleted successfully!';
+        header('Location: ../pages/books/index.php');
+        exit();
     }
 }

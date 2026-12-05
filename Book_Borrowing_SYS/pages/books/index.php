@@ -41,6 +41,7 @@
                 <th>Quantity</th>
                 <th>Available</th>
                 <th></th>
+                <th></th>
             </tr>
 
 
@@ -53,6 +54,7 @@
                 <td><?php echo $book->quantity; ?></td>
                 <td><?php echo $book->available; ?></td>
                 <td><a href="edit.php?bookId=<?= $book->id; ?>">Edit</a></td>
+                <td><a href="delete.php?bookId=<?= $book->id; ?>">Delete</a></td>
             </tr>
             <?php endforeach ?>
         </table>

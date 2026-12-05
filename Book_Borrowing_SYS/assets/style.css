@@ -84,3 +84,60 @@ button {
 button:hover {
   background: #0056b3;
 }
+
+/* Delete confirmation page */
+body.delete-page {
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.delete-card {
+  width: 100%;
+  max-width: 350px;
+  padding: 30px;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.delete-card h2 {
+  margin-bottom: 12px;
+}
+
+.delete-card p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.delete-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.delete-actions a {
+  margin: 0;
+  padding: 10px 20px;
+  background: #ddd;
+  border-radius: 5px;
+}
+
+.delete-actions form {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.delete-actions button {
+  width: auto;
+  padding: 10px 20px;
+  background: #dc3545;
+}
