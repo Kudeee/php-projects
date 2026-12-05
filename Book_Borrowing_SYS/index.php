@@ -10,7 +10,13 @@
 
     $history = $br->recordHistory(); 
 
+    session_start();
 
+    if(isset($_SESSION['success'])){
+        echo "<script>alert(" . json_encode($_SESSION['success']) . ");</script>";
+
+        unset($_SESSION['success']);
+    }
 ?>
 
 <!DOCTYPE html>
@@ -24,6 +30,10 @@
 </head>
 
 <body>
+    <div>
+        <a href="pages/borrowing/add.php">Add</a>
+    </div>
+
 
     <table>
         <tr>
