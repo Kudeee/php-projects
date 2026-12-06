@@ -57,6 +57,9 @@
         }
 
         public function deleteBook($id){
+            $this->db->query('DELETE FROM borrow_records WHERE book_id = :id');
+            $this->db->bind(':id', $id);
+            $this->db->execute();
             $this->db->query('DELETE FROM books WHERE id = :id');
             $this->db->bind(':id', $id);
             $this->db->execute();
