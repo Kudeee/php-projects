@@ -50,4 +50,13 @@
 
             return $this->db->execute();
         }
+
+        public function deleteBorrower($id){
+            $this->db->query('DELETE FROM borrow_records where borrower_id = :id');
+            $this->db->bind(':id', $id);
+            $this->db->execute();
+            $this->db->query('DELETE FROM borrowers WHERE id = :id');
+            $this->db->bind(':id', $id);
+            $this->db->execute();
+        }
     }

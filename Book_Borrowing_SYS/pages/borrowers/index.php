@@ -39,6 +39,7 @@
                 <th>Email</th>
                 <th>Contact Number</th>
                 <th></th>
+                <th></th>
             </tr>
 
 
@@ -48,6 +49,7 @@
                 <td><?php echo $borrower->email; ?></td>
                 <td><?php echo $borrower->contact_number; ?></td>
                 <td><a href="edit.php?borrowerId=<?= $borrower->id; ?>">Edit</a></td>
+                <td><a href="delete.php?borrowerId=<?= $borrower->id; ?>">Delete</a></td>
             </tr>
             <?php endforeach ?>
         </table>

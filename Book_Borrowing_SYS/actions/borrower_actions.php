@@ -6,7 +6,6 @@ require_once('../classes/Borrower.php');
 require_once('../script/error.php');
 
 $borrower = new Borrower;
-$borrowerId = $_GET['borrowerId'];
 
 session_start();
 
@@ -35,5 +34,10 @@ if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $_SESSION['success'] = 'Update succesful!';
         header('Location: ../pages/borrowers/index.php');
         exit();
-   }
+   }elseif($_POST['submit'] == 'Delete'){
+        $borrower->deleteBorrower($_POST['id']);
+        $_SESSION['success'] = 'Borrower is deleted successfully!';
+        header('Location: ../pages/borrowers/index.php');
+        exit();
+    }
 }
