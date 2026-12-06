@@ -25,7 +25,7 @@ $borrowers = $borrower->displayBorrowers();
 <div> <a href="../../index.php">Back</a> </div>
 
 <div>
-    <form action="../../actions/borrowing_actions.php" method="POST">
+    <form class="form" action="../../actions/borrowing_actions.php" method="POST">
         <label for="borrower_id">Borrower:</label>
         <select id="borrower_id" name="borrower_id" required>
             <option value="" disabled selected>-- Choose borrower --</option>

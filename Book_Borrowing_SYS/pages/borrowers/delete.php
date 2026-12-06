@@ -15,7 +15,7 @@
     <div class="actions">
         <a href="index.php" class="cancel">Cancel</a>
 
-        <form action="../../actions/borrower_actions.php" method="POST">
+        <form class="form" action="../../actions/borrower_actions.php" method="POST">
             <input type="hidden" name="action" value="delete">
             <input type="hidden" name="id" value="<?= $_GET['borrowerId'] ?>">
 

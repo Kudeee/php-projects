@@ -21,7 +21,7 @@
 </head>
 <body>
     
-    <form action="../../actions/borrower_actions.php" method="POST">
+    <form class="form" action="../../actions/borrower_actions.php" method="POST">
 
         <input type="hidden" name="id" value="<?= $getBorrower['id'];?>">
 

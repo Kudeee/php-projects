@@ -20,7 +20,7 @@ if(isset($_SESSION['success'])){
 <div> <a href="index.php">Back</a> </div>
 
 <div>
-    <form action="../../actions/borrower_actions.php" method="POST">
+    <form class="form" action="../../actions/borrower_actions.php" method="POST">
         <label for="full_name">Full Name:</label>
         <input type="text" id="full_name" name="full_name" required>
 
