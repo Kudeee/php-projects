@@ -67,7 +67,7 @@
         }
 
         public function recordHistory(){
-            $this->db->query("SELECT borrowers.full_name, books.title, borrow_records.quantity, borrow_records.borrowed_at, borrow_records.due_date, borrow_records.status FROM borrow_records INNER JOIN borrowers ON borrow_records.borrower_id = borrowers.id INNER JOIN books ON borrow_records.book_id = books.id ORDER BY borrow_records.borrowed_at DESC");
+            $this->db->query("SELECT borrow_records.id, borrowers.full_name, books.title, borrow_records.quantity, borrow_records.borrowed_at, borrow_records.due_date, borrow_records.status, borrow_records.returned_at FROM borrow_records INNER JOIN borrowers ON borrow_records.borrower_id = borrowers.id INNER JOIN books ON borrow_records.book_id = books.id ORDER BY borrow_records.borrowed_at DESC");
             return $this->db->resultSet();
         }
 
@@ -97,5 +97,26 @@
             }
 
             return $detected; 
+        }
+
+        public function updateStatus($id){
+            $tz = new DateTimeZone('UTC');
+            $current_day = new DateTimeImmutable('now', $tz);
+            $date = $current_day->format('Y-m-d H:i:s');
+
+            $this->db->query('UPDATE borrow_records SET status = "returned" WHERE id = :id');
+            $this->db->bind(':id', $id);
+            $this->db->execute();
+
+            $this->db->query('UPDATE borrow_records SET returned_at = :date WHERE id = :id');
+            $this->db->bind(':date', $date);
+            $this->db->bind(':id', $id);
+            $this->db->execute();
+        }
+
+        public function getStatus($id){
+            $this->db->query('SELECT status FROM borrow_records WHERE id =:id');
+            $this->db->bind(':id', $id);
+            return $this->db->single();
         }
     }

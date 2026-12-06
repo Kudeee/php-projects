@@ -42,7 +42,9 @@
             <th>Quantity</th>
             <th>Borrowed At</th>
             <th>Due Date</th>
+            <th>Returned At</th>
             <th>Status</th>
+            <th></th>
         </tr>
 
 
@@ -53,7 +55,14 @@
             <td><?php echo $r->quantity; ?></td>
             <td><?php echo $r->borrowed_at; ?></td>
             <td><?php echo $r->due_date; ?></td>
+            <td><?php echo $r->returned_at; ?></td>
             <td><?php echo $r->status; ?></td>
+            <td>
+                <form action="actions/borrowing_actions.php" method="POST">
+                    <input type="hidden" name="borrowing_id" value="<?= $r->id; ?>">
+                    <input type="submit" name="submit" value="Update">
+                </form>
+            </td>
         </tr>
         <?php endforeach ?>
     </table>
