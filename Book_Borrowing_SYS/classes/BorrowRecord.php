@@ -72,9 +72,13 @@
         }
 
         public function statusFilter($status){
-            $this->db->query("SELECT borrow_records.id, borrowers.full_name, books.title, borrow_records.quantity, borrow_records.borrowed_at, borrow_records.due_date, borrow_records.status, borrow_records.returned_at FROM borrow_records INNER JOIN borrowers ON borrow_records.borrower_id = borrowers.id INNER JOIN books ON borrow_records.book_id = books.id WHERE status = :status ORDER BY borrow_records.borrowed_at DESC");
-            $this->db->bind(':status', $status);
-            return $this->db->resultSet();
+            if($status != 'all'){
+                $this->db->query("SELECT borrow_records.id, borrowers.full_name, books.title, borrow_records.quantity, borrow_records.borrowed_at, borrow_records.due_date, borrow_records.status, borrow_records.returned_at FROM borrow_records INNER JOIN borrowers ON borrow_records.borrower_id = borrowers.id INNER JOIN books ON borrow_records.book_id = books.id WHERE status = :status ORDER BY borrow_records.borrowed_at DESC");
+                $this->db->bind(':status', $status);
+                return $this->db->resultSet();
+            }else{
+                return $this->recordHistory();
+            }
         }
 
         public function overdueDetection(){

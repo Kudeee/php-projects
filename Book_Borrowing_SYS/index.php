@@ -9,7 +9,11 @@
     $br = new BorrowRecord;
 
     $history = $br->recordHistory(); 
-    $statusFilter = $br->statusFilter($_GET['filter']);
+
+    $filter = $_GET['filter'] ?? 'all';
+    $statusFilter = $br->statusFilter($filter);
+    $overdue = $br->statusFilter('overdue');
+    $isOverDue = $br->overdueDetection();
 
     session_start();
 
@@ -38,6 +42,7 @@
     <form method="get">
         <select name="filter">
             <option value="" disabled selected>Status</option>
+            <option value="all">All</option>
             <option value="borrowed">Borrowed</option>
             <option value="returned">Returned</option>
             <option value="overdue">Overdue</option>
@@ -101,7 +106,28 @@
 
             <?php endif; ?>
     </table>
-    
+
+    <div class="overlay <?=$isOverDue ? 'active' : '';?>">
+        <div class="pop-up">
+
+            <h2>Overdue!</h2>
+            <ul>
+                <?php foreach($overdue as $due):?>
+                    <li><?= $due->full_name?> - <?= $due->title?></li>
+                <?php endforeach ?>
+            </ul>
+
+            <div class="popup-actions">
+                <button class="confirm-btn">Ok</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.confirm-btn').addEventListener('click', () => {
+            document.querySelector('.overlay').classList.remove('active');
+        });
+    </script>
 </body>
 
 </html>
