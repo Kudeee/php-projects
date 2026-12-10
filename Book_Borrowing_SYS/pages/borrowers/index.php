@@ -9,6 +9,8 @@
 
    $borrowers = $b->displayBorrowers(); 
 
+   $search = $_GET['search'] ?? '';
+   $searchResult = $b->searchBorrower($search);
    session_start();
 
     if(isset($_SESSION['success'])){
@@ -32,6 +34,13 @@
         <a href="add.php">Add</a>
     </div>
 
+    <search class="search">
+        <form method="get" class="search-form">
+            <input type="text" class="search-input-text" name="search" placeholder="name, book title, email">
+            <input type="submit" class="search-input-submit" value="search">
+        </form>
+    </search>
+
     <div>
         <table>
             <tr>
@@ -41,17 +50,30 @@
                 <th></th>
                 <th></th>
             </tr>
+            <?php if(isset($_GET['search'])): ?>
+                <?php foreach($searchResult as $borrower):?>
+                    <tr>
+                        <td><?php echo $borrower->full_name; ?></td>
+                        <td><?php echo $borrower->email; ?></td>
+                        <td><?php echo $borrower->contact_number; ?></td>
+                        <td><a href="edit.php?borrowerId=<?= $borrower->id; ?>">Edit</a></td>
+                        <td><a href="delete.php?borrowerId=<?= $borrower->id; ?>">Delete</a></td>
+                    </tr>
+                <?php endforeach ?> 
 
+            <?php else: ?>
 
-            <?php foreach($borrowers as $borrower):?>
-            <tr>
-                <td><?php echo $borrower->full_name; ?></td>
-                <td><?php echo $borrower->email; ?></td>
-                <td><?php echo $borrower->contact_number; ?></td>
-                <td><a href="edit.php?borrowerId=<?= $borrower->id; ?>">Edit</a></td>
-                <td><a href="delete.php?borrowerId=<?= $borrower->id; ?>">Delete</a></td>
-            </tr>
-            <?php endforeach ?>
+                <?php foreach($borrowers as $borrower):?>
+                <tr>
+                    <td><?php echo $borrower->full_name; ?></td>
+                    <td><?php echo $borrower->email; ?></td>
+                    <td><?php echo $borrower->contact_number; ?></td>
+                    <td><a href="edit.php?borrowerId=<?= $borrower->id; ?>">Edit</a></td>
+                    <td><a href="delete.php?borrowerId=<?= $borrower->id; ?>">Delete</a></td>
+                </tr>
+                <?php endforeach ?>
+
+            <?php endif ?>
         </table>
     </div>
 </body>

@@ -11,6 +11,7 @@ body {
 }
 
 table {
+  margin-top: 30px;
   font-family: arial, sans-serif;
   border-collapse: collapse;
   width: 100%;
@@ -228,5 +229,53 @@ body.delete-page {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+.search {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-input-text {
+  min-width: 0;
+  padding: 14px 18px;
+  font-size: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+}
+
+.search-input-submit {
+  flex: 1;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  background-color: #254bf5;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-input-text,
+  .search-input-submit {
+    width: 100%;
+    box-sizing: border-box;
   }
 }

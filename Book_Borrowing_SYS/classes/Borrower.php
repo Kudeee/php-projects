@@ -59,4 +59,10 @@
             $this->db->bind(':id', $id);
             $this->db->execute();
         }
+
+        public function searchBorrower($word){
+            $this->db->query('SELECT * FROM borrowers WHERE full_name LIKE :word OR email LIKE :word');
+            $this->db->bind(':word', "%{$word}%", PDO::PARAM_STR);
+            return $this->db->resultSet();
+        }
     }

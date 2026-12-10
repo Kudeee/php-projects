@@ -10,6 +10,9 @@
    $books = $b->getAllBooks(); 
    session_start();
 
+    $search = $_GET['search'] ?? '';
+    $searchResult = $b->searchBook($search);
+    
     if(isset($_SESSION['success'])){
         echo "<script>alert(" . json_encode($_SESSION['success']) . ");</script>";
 
@@ -31,6 +34,13 @@
         <a href="add.php">Add</a>
     </div>
 
+    <search class="search">
+        <form method="get" class="search-form">
+            <input type="text" class="search-input-text" name="search" placeholder="name, book title, email">
+            <input type="submit" class="search-input-submit" value="search">
+        </form>
+    </search>
+
     <div>
         <table>
             <tr>
@@ -44,7 +54,21 @@
                 <th></th>
             </tr>
 
+        <?php if(isset($_GET['search'])): ?>
+            <?php foreach($searchResult as $book):?>
+            <tr>
+                <td><?php echo $book->title; ?></td>
+                <td><?php echo $book->author; ?></td>
+                <td><?php echo $book->isbn; ?></td>
+                <td><?php echo $book->category; ?></td>
+                <td><?php echo $book->quantity; ?></td>
+                <td><?php echo $book->available; ?></td>
+                <td><a href="edit.php?bookId=<?= $book->id; ?>">Edit</a></td>
+                <td><a href="delete.php?bookId=<?= $book->id; ?>">Delete</a></td>
+            </tr>
+            <?php endforeach ?>
 
+        <?php else: ?>
             <?php foreach($books as $book):?>
             <tr>
                 <td><?php echo $book->title; ?></td>
@@ -57,6 +81,7 @@
                 <td><a href="delete.php?bookId=<?= $book->id; ?>">Delete</a></td>
             </tr>
             <?php endforeach ?>
+        <?php endif?>
         </table>
     </div>
 </body>
